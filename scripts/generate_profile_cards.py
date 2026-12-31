@@ -41,14 +41,14 @@ for slug,title,steps,descs,accent,bg1,bg2 in projects:
   for y in range(H):
    for x in range(W):
     t=x/W;px[x,y]=tuple(max(0,min(255,int(bg1[c]*(1-t)+bg2[c]*t))) for c in range(3))
-  d=ImageDraw.Draw(im);d.rounded_rectangle((8,8,W-8,H-8),24,outline=accent,width=3)
+  d=ImageDraw.Draw(im);d.rounded_rectangle((8,8,W-8,H-8),24,outline=accent,width=7);d.rounded_rectangle((17,17,W-17,H-17),19,outline=tuple(min(255,int(v*0.72+70)) for v in accent),width=2)
   d.text((38,27),title,font=ft(25,True),fill=(238,247,255));d.text((W-210,32),f"STEP {active+1} / 5",font=ft(19,True),fill=accent);d.line((38,75,W-38,75),fill=(43,65,95),width=2)
   gap=14;left=34;cw=(W-68-4*gap)//5
   for i,(step,desc) in enumerate(zip(steps,descs)):
    x=left+i*(cw+gap);y=94;x2=x+cw;y2=H-26;on=i==active
-   d.rounded_rectangle((x,y,x2,y2),17,fill=tuple(int(v*0.42) for v in (bg1 if on else bg2)),outline=accent if on else tuple(int(v*0.72) for v in bg2),width=4 if on else 2)
+   d.rounded_rectangle((x,y,x2,y2),17,fill=tuple(int(v*0.42) for v in (bg1 if on else bg2)),outline=tuple(min(255,int(v*0.82+45)) for v in accent) if on else tuple(min(255,int(v*0.62+65)) for v in accent),width=5 if on else 3)
    if on:
-    pulse=int(4+3*(1+math.sin(active*1.4))/2);d.rounded_rectangle((x-pulse,y-pulse,x2+pulse,y2+pulse),20,outline=accent,width=2)
+    pulse=int(4+3*(1+math.sin(active*1.4))/2);d.rounded_rectangle((x-pulse,y-pulse,x2+pulse,y2+pulse),20,outline=tuple(min(255,int(v*0.72+70)) for v in accent),width=3)
    d.ellipse((x+12,y+12,x+52,y+52),fill=accent if on else (32,55,82));d.text((x+22,y+22),str(i+1),font=ft(18,True),fill=(5,18,35))
    icon(d,(x+x2)//2,y+108,i,accent);yy=y+160
    for line in wrap(d,step,ft(15,True),cw-20)[:3]:d.text((x+10,yy),line,font=ft(15,True),fill=(248,250,255) if on else (190,210,235));yy+=21
