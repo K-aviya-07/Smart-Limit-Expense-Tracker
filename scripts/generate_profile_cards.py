@@ -57,4 +57,4 @@ for slug,title,steps,descs,accent in projects:
   d.rounded_rectangle((38,H-17,W-38,H-11),3,fill=(25,43,67));d.rounded_rectangle((38,H-17,38+int((W-76)*(active+1)/5),H-11),3,fill=accent)
   frames.append(im.convert("P",palette=Image.Palette.ADAPTIVE))
  frames[0].save(OUT/(slug+".gif"),save_all=True,append_images=frames[1:],duration=1000,loop=0,disposal=2,optimize=True)
-print("Generated 4 animated GIF cards.")
+print("Generated 4 animated GIF cards successfully.")
